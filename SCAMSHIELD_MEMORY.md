@@ -1,4 +1,4 @@
-# ScamShield Android — Claude handoff
+# ScamShield Android — project memory and handover
 
 ## What this project is
 This is the Kotlin Android app in `ScamShieldApk/`, separate from the older .NET MAUI branch of the repository. It hosts a local HTML/CSS/JavaScript interface in a restricted Android WebView. The UI is Serbian-first with English and Latin/Cyrillic options.
@@ -25,7 +25,7 @@ This is the Kotlin Android app in `ScamShieldApk/`, separate from the older .NET
 - `TEST_CHECKLIST.md`: automated and device test plan.
 
 ## Build
-The CI workflow is `.github/workflows/build-scamshield-kotlin-apk.yml`. It uses Java 17, Android API 36, Android Gradle Plugin 8.11.1, Gradle 8.13, Kotlin 2.2.21, CameraX 1.6.2, Activity 1.13.0, and bundled ML Kit barcode scanning 17.3.0. The CI workflow builds and verifies the release APK, then publishes a source ZIP intended for Claude review.
+The CI workflow is `.github/workflows/build-scamshield-kotlin-apk.yml`. It uses Java 17, Android API 36, Android Gradle Plugin 8.11.1, Gradle 8.13, Kotlin 2.2.21, CameraX 1.6.2, Activity 1.13.0, and bundled ML Kit barcode scanning 17.3.0. The CI workflow builds and verifies the release APK.
 
 Local build from the `ScamShieldApk` folder:
 ```bash
@@ -33,7 +33,7 @@ gradle assembleRelease
 ```
 The CI workflow bundles `jsQR.js` into Android assets before building. Do not reintroduce an external CDN dependency into the Android runtime: the WebView blocks remote subresources.
 
-## Instructions for Claude
+## Project operating rules
 1. Read `AUDIT_REPORT.md` and `TEST_CHECKLIST.md` before changing code.
 2. Preserve the split between native Android QR functions and the local WebView UI.
 3. Do not claim a test passed unless you actually ran it. Static syntax checks and a successful Gradle build are not substitutes for testing on a physical Android phone.
@@ -91,3 +91,27 @@ Done: review findings verified and fixed (see SCAMSHIELD_ERRORS_AND_FIXES.md), `
 Bridge additions: `setChrome(background, dark)`. Web markers: `<qr-analyze>`, `<phone-norm>` (loaded by `scripts/lib/load-qr-analyze.js`).
 Next (step 3/5): advisory sources other than cert.rs (needs saved feeds), advisory status honesty in the UI, device-security wording, scan/search history with deletion, evidence export, backup/restore, the DEMO-driven "Likely scam" logic, notification settings, accessibility options, `allowContentAccess`, minify.
 Blocked on you: CI log of the first build with these changes; device test; signing secrets.
+
+
+---
+
+# Project state update — 2026-11-27
+
+## Supabase backend
+- Supabase project ref: `zrobvuscdgbisaqvliil`; URL: `https://zrobvuscdgbisaqvliil.supabase.co`.
+- Branch: `supabase-backend-integration`; draft PR #3 remains unmerged and is stacked on PR #1. Do not merge either PR without the user's explicit approval.
+- Initial schema migration: `supabase/migrations/202611270001_initial_schema.sql`.
+- The first SQL version failed because the username trigger function was truncated and policy SQL was duplicated. The migration was repaired: one complete `handle_new_user()` function and trigger, a valid username fallback condition, and one RLS policy block.
+- User ran the corrected migration in Supabase SQL Editor and reported: **“Success. No rows returned.”** Treat schema application as successful based on that user confirmation.
+- Auth and app login have not yet been live-tested. Email provider/redirect configuration may still be needed.
+- Authentication is implemented through the Supabase provider, but community feed/posts/comments/votes/reposts/reports still use local demo state. Cross-device community sync is NOT implemented.
+- Client code must use only the publishable key. Never request, repeat, commit, or use Supabase secret/service-role keys. The user previously exposed a secret key; it should be revoked/rotated in Supabase. Never place secret keys in SQL Editor or app assets.
+
+## Next technical steps
+1. Configure Supabase email auth and redirect URLs.
+2. Test account registration, confirmation email, sign-in, sign-out, password reset and session restore on web and Android.
+3. Then implement remote community data access with correct RLS and controlled aggregate RPCs; do not claim cross-device sync before tests.
+4. Run CI and device tests. Record exact results; do not infer physical device verification from compilation.
+
+## Documentation policy
+This file is the persistent project memory/handover for future ChatGPT work. Keep it current after meaningful code, backend, CI, security, or product-scope changes. Do not reintroduce tool-specific handoff or prompt files.
