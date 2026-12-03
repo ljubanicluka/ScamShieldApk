@@ -339,3 +339,13 @@ Read this file before making any future ScamShield change.
 - Added a visible, bilingual Community preview disclosure: the 124 accounts and 467 posts are fictional examples, not real users or verified reports. No sample data is represented as genuine scam activity.
 - Corrected stale README statements about the community seed counts and Supabase integration branch.
 - Status: implementation prepared; automated validation, screenshot review and Android build are pending. Physical-device testing remains separate and has not been performed in this session.
+
+
+## 2026-12-03 — Stage 4 automated validation checkpoint
+
+- Automated validation completed successfully on commit a5dadd7e6f8ff791ee4d3a8a507aa3698efac159 (GitHub Actions run 47195534643).
+- Passed: web and Kotlin source checks, Playwright mobile UI regression and screenshot generation, Android unit tests, debug APK assembly, APK existence validation and artifact upload.
+- Screenshot review was generated for all six main pages in light/dark themes and Serbian Latin, Serbian Cyrillic and English at 390 × 780. The generated screens were reviewed; no blocking visual regression was identified in the captured views.
+- Source and packaged Android HTML were re-fetched from the feature branch and confirmed byte-identical.
+- APK artifact: ScamShield-APK, artifact ID 15770061851. UI screenshot artifact: ScamShield-UI-Review-Screenshots, artifact ID 15770367950.
+- Stage 4 status: automated/source/build validation passed. Physical installation and interaction testing on an Android device remains outstanding; the pull request remains unmerged.
