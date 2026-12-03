@@ -329,3 +329,13 @@ Read this file before making any future ScamShield change.
 - Build workflow now installs Playwright Chromium without apt --with-deps to avoid intermittent Microsoft Ubuntu repository 403 failures on hosted runners.
 - Current CI checkpoint: Playwright/source checks and Android unit tests passed on the feature branch. Debug APK assembly is running; record its final result and artifact ID after completion.
 - Keep the editable HTML source and Android WebView asset byte-identical. Physical-device testing remains required before calling the APK release-ready.
+
+
+## 2026-12-03 — Stage 4 visual system redesign (in progress)
+
+- Created feature branch redesign/visual-system-v2-2026-12-03 from the latest main commit. All work is proposed through a pull request; do not merge without explicit user approval.
+- Reworked the visual foundation in web/scamshield-app.html and mirrored it byte-for-byte to app/src/main/assets/index.html: new typography scale, surface and colour tokens, dark/light palettes, stronger hierarchy, responsive spacing, pill-shaped actions, improved input/focus states, refined cards, home hero, QR hero, profile panels, modal treatment and six-item bottom navigation.
+- Kept the existing six page IDs, action identifiers, renderers, Android QR bridge, theme/accent settings, language/script controls and navigation handlers intact. The redundant floating Home control is visually hidden because Home already exists in the six-item bottom navigation; its handler remains untouched.
+- Added a visible, bilingual Community preview disclosure: the 124 accounts and 467 posts are fictional examples, not real users or verified reports. No sample data is represented as genuine scam activity.
+- Corrected stale README statements about the community seed counts and Supabase integration branch.
+- Status: implementation prepared; automated validation, screenshot review and Android build are pending. Physical-device testing remains separate and has not been performed in this session.
