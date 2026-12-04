@@ -135,17 +135,27 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.fill('#onName', 'Test User');
   await page.fill('#onUsername', 'test_user_17');
   await page.selectOption('#onSex', 'prefer-not');
-  await page.selectOption('#onAccent', 'teal');
+  await page.selectOption('#onAccent', 'emerald');
   await page.click('[data-a=finishOnboarding]');
   await page.waitForTimeout(100);
-  const profileSaved = await page.evaluate(() => S.done === 1 && S.profile.username === 'test_user_17' && S.accent === 'teal');
+  const profileSaved = await page.evaluate(() => S.done === 1 && S.profile.username === 'test_user_17' && S.accent === 'emerald');
   ok(profileSaved, 'profile setup saves required fields locally');
   await page.click('[data-a=profile]'); await page.waitForTimeout(100);
-  await page.selectOption('#accent', 'violet');
+  await page.selectOption('#accent', 'amethyst');
   await page.selectOption('#roundness', 'extra');
   await page.click('[data-a=saveProfile]'); await page.waitForTimeout(100);
   const appearance = await page.evaluate(() => ({ accent: document.documentElement.dataset.accent, roundness: document.documentElement.dataset.roundness }));
-  ok(appearance.accent === 'violet' && appearance.roundness === 'extra', 'custom accent and corner roundness apply immediately');
+  ok(appearance.accent === 'amethyst' && appearance.roundness === 'extra', 'named palette and corner roundness apply immediately');
+  const paletteCount = await page.locator('#accent option').count();
+  ok(paletteCount === 12, 'settings offers twelve named colour palettes');
+  await page.selectOption('#themeMode', 'dark');
+  await page.click('[data-a=saveProfile]'); await page.waitForTimeout(80);
+  ok(await page.evaluate(() => S.th === 'dark' && document.documentElement.dataset.theme === 'dark'), 'appearance mode supports an explicit dark theme');
+  await page.click('[data-a=profile]'); await page.waitForTimeout(80);
+  await page.selectOption('#themeMode', '');
+  await page.click('[data-a=saveProfile]'); await page.waitForTimeout(80);
+  ok(await page.evaluate(() => S.th === ''), 'appearance mode can follow the device theme');
+  await page.click('[data-a=profile]'); await page.waitForTimeout(80);
   await page.click('[data-a=profile]'); await page.waitForTimeout(80);
   await page.click('[data-a=replayTutorial]'); await page.waitForTimeout(80);
   ok(await page.locator('.onboardWrap').count() === 1, 'tutorial can be replayed from settings');
@@ -189,6 +199,30 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   ok(providerState.disabledWithoutProvider, 'password field stays disabled without a secure auth provider');
   ok(providerState.enabledWithProvider, 'password field is enabled when the Supabase auth adapter is connected');
   ok(await page.locator('.ruleItem').count() === 0, 'account access does not render stale rulebook entries');
+
+
+// Stage 5: all five supported regions and the new incident-response Help centre.
+  await goto('home');
+  const regionCheck = await page.evaluate(() => ({
+    labels: [...document.querySelectorAll('.regionChips .chip')].map(x => x.innerText.trim()),
+    overflowButton: [...document.querySelectorAll('#app button')].some(x => /More regions|Više regiona/i.test(x.innerText)),
+    otherText: document.querySelector('.regionUnavailable')?.innerText || ''
+  }));
+  ok(regionCheck.labels.length === 5, 'all five supported regions are displayed together');
+  ok(regionCheck.labels.some(x => /Croatia|Hrvatska/.test(x)), 'Croatia is in the main region row');
+  ok(!regionCheck.overflowButton, 'there is no separate More regions control');
+  ok(/do not support any more regions|ne podržavamo dodatne regione/i.test(regionCheck.otherText), 'unsupported regions have a clear unavailable message');
+  await goto('help');
+  const helpCount = await page.locator('.helpCase').count();
+  ok(helpCount === 15, 'Help centre offers fifteen distinct incident scenarios');
+  await page.click('[data-a=helpCase][data-v=remote]');
+  ok(await page.locator('.helpStage').count() === 4, 'remote-access guide has Now, First hour, First day and Afterwards stages');
+  await page.click('[data-a=ck][data-v^="help_remote_"]');
+  await page.waitForTimeout(40);
+  ok(await page.evaluate(() => Object.keys(S.ck).some(k => k.startsWith('help_remote_'))), 'Help checklist progress is saved per scenario');
+  await page.click('[data-a=helpCase][data-v=email]');
+  ok(await page.locator('.helpStage').count() === 4, 'email guide renders its own timeline');
+  ok(await page.locator('.helpSources a').count() >= 5, 'Help centre links official national response resources');
 
   // 4. features that must exist
   const src = fs.readFileSync(html, 'utf8');
