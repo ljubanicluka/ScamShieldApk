@@ -359,3 +359,9 @@ Read this file before making any future ScamShield change.
 - Help guidance is based on the existing national CERT/CIRT links and FIN-CSIRT public guidance. It does not promise transaction reversal, account recovery or refunds.
 - Preserved the QR parser, native CameraX/ML Kit path, gallery picker, local jsQR fallback, explicit link confirmation and non-execution of QR payloads. QR re-audit and regression tests are required before marking this stage complete.
 - Community's exact 124-account/467-post fictional preview remains because it is a documented project invariant; its preview disclosure must remain visible. No other sample activity may be presented as real.
+
+## 2026-12-04 — Stage 5 clarification
+
+- The Help centre contains **16** scenario-specific guides (not 15): money/card, phone call, SMS/chat, email, link-only click, password/account, one-time code, remote access, social account, marketplace, crypto/gift card, lost phone/SIM, identity documents, suspicious device, threats/extortion, and work/school account.
+- Removed the visible local demo-role switcher from Profile & Settings. The required fictional Community preview dataset remains clearly disclosed and is not presented as real activity.
+- The UI regression suite now resets language to Serbian Latin before checking visible region labels, so the region assertions are independent of the previous Cyrillic test.
