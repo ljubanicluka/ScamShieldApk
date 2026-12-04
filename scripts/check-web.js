@@ -133,8 +133,8 @@ if (/ind\s*>=\s*5|hits\.reduce\([^)]*d\[2\]/s.test(html) || /Independent reports
   console.error("DEMO examples are being counted as real independent reports.");
   process.exit(1);
 }
-if (!/Matches an internal reference example, not a user report|Poklapa se sa internim referentnim primerom, ne sa prijavom korisnika/i.test(html)) {
-  console.error("A matching internal sample must be distinguished from a real user report.");
+if (/internal reference example|internim referentnim primerom/i.test(html) || /const DIR=/.test(html)) {
+  console.error("Synthetic incident examples remain in the live checker.");
   process.exit(1);
 }
 if (html.includes("DEMO MODE") || html.includes("DEMO CONSOLE") || html.includes("<span class=demoTag>DEMO</span>")) {
