@@ -201,6 +201,30 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   ok(await page.locator('.ruleItem').count() === 0, 'account access does not render stale rulebook entries');
 
 
+
+// Stage 6: consolidated animated top-right quick settings.
+  await page.evaluate(() => { S.lang='sr'; S.cyr=0; S.th=''; R(); syncQuickMenu(); });
+  const oldTopControls = await page.locator('header .headerActions [data-a]').count();
+  ok(oldTopControls === 1, 'top-right controls are consolidated into one trigger');
+  const quick = page.locator('#quickSettings');
+  ok(await quick.getAttribute('aria-hidden') === 'true', 'quick settings panel starts collapsed');
+  await page.click('.quickMenuTrigger');
+  ok(await quick.getAttribute('aria-hidden') === 'false', 'quick settings expands downward');
+  ok(await quick.locator('[data-a=lang]').count() === 1 && await quick.locator('[data-a=cyr]').count() === 1 && await quick.locator('[data-a=theme]').count() === 1, 'language, script and theme controls live inside the same panel');
+  ok(await page.locator('.quickMenuTrigger').getAttribute('aria-expanded') === 'true', 'expanded state is exposed accessibly');
+  await page.click('#quickSettings [data-a=lang]');
+  ok(await page.evaluate(() => S.lang === 'en'), 'language can be changed from the expanded menu');
+  ok(await quick.getAttribute('aria-hidden') === 'true', 'language selection collapses the menu');
+  await page.click('.quickMenuTrigger');
+  await page.click('#quickSettings [data-a=cyr]');
+  ok(await page.evaluate(() => S.cyr === 1), 'Latin and Cyrillic script can be changed from the expanded menu');
+  await page.click('.quickMenuTrigger');
+  await page.click('#quickSettings [data-a=theme]');
+  ok(await page.evaluate(() => S.th === 'dark'), 'theme can be changed from the expanded menu');
+  await page.click('.quickMenuTrigger');
+  await page.keyboard.press('Escape');
+  ok(await quick.getAttribute('aria-hidden') === 'true', 'Escape closes quick settings');
+
 // Stage 5: all five supported regions and the new incident-response Help centre.
   await page.evaluate(() => { S.lang = 'sr'; S.cyr = 0; R(); });
   await goto('home');
