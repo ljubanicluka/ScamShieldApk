@@ -236,6 +236,7 @@ function syncQuickMenu(){
  if(lang)lang.textContent=S.lang==='en'?'English':'Srpski';
  if(script)script.textContent=S.lang==='en'?(S.cyr?'Cyrillic':'Latin'):(S.cyr?'Ћирилица':'Latinica');
  if(theme)theme.textContent=S.th==='dark'?'Dark':S.th==='light'?'Light':T('Kao na uređaju','Follow device');
+ const scriptOption=$('#quickSettings [data-a=cyr]');if(scriptOption)scriptOption.style.display=S.lang==='sr'?'':'none';
 }
 // ---- Serbian Latin <-> Cyrillic ----
 const P=[['lj','љ'],['nj','њ'],['dž','џ'],['a','а'],['b','б'],['v','в'],['g','г'],['d','д'],['đ','ђ'],['e','е'],['ž','ж'],['z','з'],['i','и'],['j','ј'],['k','к'],['l','л'],['m','м'],['n','н'],['o','о'],['p','п'],['r','р'],['s','с'],['t','т'],['ć','ћ'],['u','у'],['f','ф'],['h','х'],['c','ц'],['č','ч'],['š','ш']];
@@ -460,7 +461,7 @@ function pageHeader(eyebrow,title,description,id){
 }
 function R(){
  document.body.classList.toggle('big',!!S.big);document.documentElement.dataset.theme=S.th;document.documentElement.dataset.accent=S.accent||'blue';document.documentElement.dataset.roundness=S.roundness||'round';syncChrome();document.documentElement.lang=S.lang;
- $('[data-a=lang]').textContent=S.lang==='sr'?'EN':'SR';const c=$('#cy');c.style.display=S.lang==='sr'?'':'none';c.textContent=S.cyr?'Lat':'Ћир';
+ syncQuickMenu();
  const p=S.done?pg:'ob';let content=PG[p]();
  const meta={
   tools:[['ZAŠTITA UREĐAJA','DEVICE PROTECTION'],['Bezbednost uređaja','Device security'],['Proveri važne zaštitne postavke i prati preporučene korake za Android.','Review important protection settings and follow recommended Android security steps.']],
