@@ -83,13 +83,15 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
       if (i > 0) { await swipe(60, swipeY, 330, swipeY); ok(await cur() === PAGES[i - 1], `swipe right at y=${swipeY} from ${PAGES[i]} -> ${PAGES[i - 1]} (got ${await cur()})`); }
     }
   }
-  // 2. language switch updates immediately incl. QR page
+  // 2. language switch updates immediately incl. QR page (control lives inside the collapsed quick menu)
   await goto('link');
   const before = await page.locator('#app h2').first().innerText();
-  await page.click('[data-a=lang]'); await page.waitForTimeout(100);
+  await page.click('.quickMenuTrigger');
+  await page.click('#quickSettings [data-a=lang]'); await page.waitForTimeout(100);
   const after = await page.locator('#app h2').first().innerText();
   ok(before !== after, `language toggle changes QR heading immediately ("${before}" -> "${after}")`);
-  await page.click('[data-a=lang]');
+  await page.click('.quickMenuTrigger');
+  await page.click('#quickSettings [data-a=lang]');
   // 3. back stack
   await goto('feed'); await goto('link');
   await page.goBack(); await page.waitForTimeout(150);
