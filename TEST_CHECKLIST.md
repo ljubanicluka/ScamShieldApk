@@ -120,7 +120,7 @@ Nothing below has been run. Mark each line PASS/FAIL and note the phone model, A
 - [ ] Phone check: pick Serbia, type `060 555 0101`; pick Bosnia, same digits → checker/duplicate key shows +387…; Croatia → +385…; type `+381 60 555 0101` while Bosnia is selected → stays +381…
 - [ ] Report form: write a description containing a Bosnian (`061 555 010`) and an international number → the saved report text shows `[tel]`, not digits.
 - [ ] Verdict colours: a random unknown phone number → grey "NOT ENOUGH DATA" (no green anywhere). A password of 5+ strength points → green "Strong". Link check with no flags → grey "No obvious warning signs found" with the "not proof" note.
-- [ ] Regions: four country chips + "More regions"; tapping it reveals Croatia and the text that other countries are unsupported; selecting Croatia keeps the row open; switching back works.
+- [ ] Regions: all five country chips (Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia and Croatia) are visible together; no "More regions" control; unsupported area says no additional regions are currently supported.
 - [ ] Official advisories screen: pull refresh with Wi-Fi on → Serbia shows items WITH dates, newest first, no duplicates; each source has an honest status (online / unavailable / cached) and "last updated"; airplane mode → cached items remain, status says unavailable, nothing is called "live".
 - [ ] Open one Serbian notice → the official page opens in the browser.
 - [ ] Re-test step 1 QR list (camera, gallery, deny permission, language switch) after this build: the insets change touched the camera screen too.
