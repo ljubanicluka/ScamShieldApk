@@ -365,3 +365,9 @@ Read this file before making any future ScamShield change.
 - The Help centre contains **16** scenario-specific guides (not 15): money/card, phone call, SMS/chat, email, link-only click, password/account, one-time code, remote access, social account, marketplace, crypto/gift card, lost phone/SIM, identity documents, suspicious device, threats/extortion, and work/school account.
 - Removed the visible local demo-role switcher from Profile & Settings. The required fictional Community preview dataset remains clearly disclosed and is not presented as real activity.
 - The UI regression suite now resets language to Serbian Latin before checking visible region labels, so the region assertions are independent of the previous Cyrillic test.
+
+## 2026-12-04 — Remove synthetic checker matches
+
+- Removed the local synthetic phone-number/domain/email incident examples from the live checker. It now reports only its explicit local heuristic signals and does not return invented incident matches.
+- Kept the separate fictional Community preview dataset only because it is explicitly required by the current product specification; its UI disclosure remains visible and it is never counted as real reports.
+- Removed the visible local role-switching test control. Added regression checks for both changes.
