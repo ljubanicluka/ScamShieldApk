@@ -349,3 +349,13 @@ Read this file before making any future ScamShield change.
 - Source and packaged Android HTML were re-fetched from the feature branch and confirmed byte-identical.
 - APK artifact: ScamShield-APK, artifact ID 15770061851. UI screenshot artifact: ScamShield-UI-Review-Screenshots, artifact ID 15770367950.
 - Stage 4 status: automated/source/build validation passed. Physical installation and interaction testing on an Android device remains outstanding; the pull request remains unmerged.
+
+## 2026-12-04 — Stage 5 themes, transitions, regions and incident-response Help
+
+- Added 12 named appearance palettes: Ocean Blue, Midnight, Emerald, Amethyst, Sunset, Rose Quartz, Arctic, Graphite, Amber, Mint, Ruby and Lavender. Existing saved palette IDs are migrated to the closest new palette. Theme mode can be System, Light or Dark.
+- Region selector now presents all five configured regions together: Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia and Croatia. The unsupported section contains only the message that no additional regions are supported.
+- Reworked the page transition: finger-following gesture now uses a 3D transform and restrained scale response; committed page and Android Back transitions use a 230 ms eased animation; reduced-motion preference is respected.
+- Replaced the short generic Help checklist with 15 scenario-specific incident-response guides. Each includes immediate steps, first-hour actions, first-day actions and follow-up steps, plus official source links. Checklist completion remains locally saved per scenario.
+- Help guidance is based on the existing national CERT/CIRT links and FIN-CSIRT public guidance. It does not promise transaction reversal, account recovery or refunds.
+- Preserved the QR parser, native CameraX/ML Kit path, gallery picker, local jsQR fallback, explicit link confirmation and non-execution of QR payloads. QR re-audit and regression tests are required before marking this stage complete.
+- Community's exact 124-account/467-post fictional preview remains because it is a documented project invariant; its preview disclosure must remain visible. No other sample activity may be presented as real.
