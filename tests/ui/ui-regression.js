@@ -215,7 +215,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   ok(/do not support any more regions|ne podržavamo dodatne regione/i.test(regionCheck.otherText), 'unsupported regions have a clear unavailable message');
   await goto('help');
   const helpCount = await page.locator('.helpCase').count();
-  ok(helpCount === 15, 'Help centre offers fifteen distinct incident scenarios');
+  ok(helpCount === 16, 'Help centre offers sixteen distinct incident scenarios');
   await page.click('[data-a=helpCase][data-v=remote]');
   ok(await page.locator('.helpStage').count() === 4, 'remote-access guide has Now, First hour, First day and Afterwards stages');
   await page.click('[data-a=ck][data-v^="help_remote_"]');
