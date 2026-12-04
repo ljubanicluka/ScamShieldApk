@@ -202,6 +202,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
 
 
 // Stage 5: all five supported regions and the new incident-response Help centre.
+  await page.evaluate(() => { S.lang = 'sr'; S.cyr = 0; R(); });
   await goto('home');
   const regionCheck = await page.evaluate(() => ({
     labels: [...document.querySelectorAll('.regionChips .chip')].map(x => x.innerText.trim()),
