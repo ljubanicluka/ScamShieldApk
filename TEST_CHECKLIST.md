@@ -124,3 +124,20 @@ Nothing below has been run. Mark each line PASS/FAIL and note the phone model, A
 - [ ] Official advisories screen: pull refresh with Wi-Fi on → Serbia shows items WITH dates, newest first, no duplicates; each source has an honest status (online / unavailable / cached) and "last updated"; airplane mode → cached items remain, status says unavailable, nothing is called "live".
 - [ ] Open one Serbian notice → the official page opens in the browser.
 - [ ] Re-test step 1 QR list (camera, gallery, deny permission, language switch) after this build: the insets change touched the camera screen too.
+
+## Stage 5 — appearance, region and incident-response regression
+
+- [ ] All 12 palette names appear in onboarding and Profile & Settings.
+- [ ] Each palette is readable in Light and Dark mode; System follows Android theme.
+- [ ] Legacy saved values blue/violet/teal/coral migrate to Ocean Blue/Amethyst/Emerald/Sunset.
+- [ ] Five country chips (Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia, Croatia) are visible simultaneously without an overflow control.
+- [ ] Unsupported regions area says only that no additional regions are currently supported.
+- [ ] Page swipe tracks finger without jitter; page change and Android Back use the same eased transition.
+- [ ] Reduced-motion preference disables non-essential page animation.
+- [ ] Each Help scenario renders its own now / first-hour / first-day / afterwards steps.
+- [ ] Help checklist progress persists independently per scenario.
+- [ ] External Help sources open through the existing Android external-link handler.
+- [ ] QR regression: URL, bare domain, Wi-Fi, tel, SMS, mailto, geo, Serbian IPS, EPC, crypto, otpauth and plain text classification.
+- [ ] QR regression: javascript: and data: payloads remain plain text; no QR action is automatically executed.
+- [ ] QR regression: multi-code gallery, rotated/high-resolution image, camera permission denial, cancel/reopen and flashlight are re-tested.
+- [ ] Verify both HTML copies are byte-identical and run all Node/UI/Kotlin/Gradle checks.
