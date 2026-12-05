@@ -413,3 +413,13 @@ Read this file before making any future ScamShield change.
 - Device Security supports inspection of a user-selected file using filename/type heuristics and optional SHA-256. This is not antivirus, does not scan all storage or app sandboxes, and never executes/uploads the selected file. Google Play Protect remains the recommended Android app scanner.
 - Automated UI regression must verify rule count/IDs/jokes, removed roundness control, gender choices, family consent/message checks, and selected-file warning behavior. Source and packaged HTML must remain byte-identical.
 - Status at handoff: changes implemented in the feature branch; CI/build and physical Android validation pending. Do not mark the APK complete until CI succeeds. The PR remains unmerged pending user approval.
+
+
+## 2026-12-05 — Stage 6 validation completed
+- Final feature-branch head: def01d85c38c945af15e5ac570d99c906b67b1dd.
+- GitHub Actions run #136 completed successfully: web/Kotlin checks, Playwright UI regression, screenshots, Android unit tests, debug APK build, APK existence verification and artifact upload all passed.
+- Final APK artifact ID: 15932852993. Extracted and verified APK: 29,570,762 bytes; SHA-256: 8140172b2797712cfff72120c7c07746b0fc1a16e63241caef19b4bbb1074fa1.
+- Final visual review confirmed a single unified page header for Family and Device Security and a pill-styled native file picker.
+- Authoritative web UI and packaged Android asset were fetched and confirmed byte-identical.
+- The build is a debug APK, not a production-signed release. Physical Xiaomi/Redmi testing (camera/gallery QR flows, selected-file picker behavior, insets and navigation) remains outstanding. Automated CI does not substitute for physical-device validation.
+- PR #4 remains open and unmerged. Do not merge to main without explicit user approval. Production backend/database, remote family alerts and Play Store release belong to Stage 2.
