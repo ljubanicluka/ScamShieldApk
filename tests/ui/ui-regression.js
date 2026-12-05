@@ -82,7 +82,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   for (const y of [650, 300]) {
     for (let i = 0; i < 6; i++) {
       // Avoid gestures over active inputs/composer controls; verify page swipes in the adjacent safe area.
-      const swipeY = PAGES[i] === 'tools' && y === 650 ? 300 : (PAGES[i] === 'family' && y === 650 ? 240 : (PAGES[i] === 'feed' && y === 300 ? 650 : y));
+      const swipeY = PAGES[i] === 'tools' && y === 650 ? 300 : (PAGES[i] === 'family' ? 240 : (PAGES[i] === 'feed' && y === 300 ? 650 : y));
       await goto(PAGES[i]);
       if (i < 5) { await swipe(330, swipeY, 60, swipeY); ok(await cur() === PAGES[i + 1], `swipe left at y=${swipeY} from ${PAGES[i]} -> ${PAGES[i + 1]} (got ${await cur()})`); }
       await goto(PAGES[i]);
