@@ -25,6 +25,12 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   };
   const cur = () => page.evaluate(() => pg);
   const goto = async id => { await page.evaluate(id => go(id), id); await page.waitForTimeout(100); };
+  const openQuickMenu = async () => {
+    const trigger = page.locator('.quickMenuTrigger');
+    if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
+    await page.waitForFunction(() => document.querySelector('#quickSettings')?.getAttribute('aria-hidden') === 'false');
+    await page.waitForTimeout(380);
+  };
 
   // Capture the six main screens in two themes and three language modes for visual review.
   const screenshotDir = path.join(root, 'ui-screenshots');
@@ -133,7 +139,12 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.evaluate(() => { S.done = 0; S.ob = 0; R(); });
   ok(await page.locator('.onboardWrap').count() === 1, 'first-run tutorial is shown');
   for (let i = 0; i < 3; i++) { await page.click('[data-a=obn]'); await page.waitForTimeout(40); }
-  ok(await page.locator('#onAge').count() === 1, 'onboarding reaches profile setup after tutorial');
+  ok(await page.locator('.onboardRules').count() === 1, 'first-run onboarding presents the rulebook after the tutorial');
+  ok(await page.locator('.onboardRuleList .ruleItem').count() === 200, 'first-run rulebook displays all 200 numbered rules');
+  ok(await page.locator('[data-a=browseGuest]').count() === 1, 'guest browsing remains available without accepting rules');
+  await page.click('[data-a=onboardingAcceptRules]'); await page.waitForTimeout(80);
+  ok(await page.evaluate(() => !!S.rulesAccepted), 'first-run rules acceptance is saved before profile setup');
+  ok(await page.locator('#onAge').count() === 1, 'onboarding reaches profile setup after tutorial and rules');
   await page.fill('#onAge', '17');
   await page.fill('#onName', 'Test User');
   await page.fill('#onUsername', 'test_user_17');
@@ -143,7 +154,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.waitForTimeout(100);
   const profileSaved = await page.evaluate(() => S.done === 1 && S.profile.username === 'test_user_17' && S.accent === 'emerald');
   ok(profileSaved, 'profile setup saves required fields locally');
-  await page.click('.quickMenuTrigger'); await page.waitForTimeout(60); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(100);
+  await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(100);
   await page.selectOption('#accent', 'amethyst');
   await page.selectOption('#roundness', 'extra');
   const paletteCount = await page.locator('#accent option').count();
@@ -153,15 +164,17 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   const appearance = await page.evaluate(() => ({ accent: document.documentElement.dataset.accent, roundness: document.documentElement.dataset.roundness }));
   ok(appearance.accent === 'amethyst' && appearance.roundness === 'extra', 'named palette and corner roundness apply immediately');
   ok(await page.evaluate(() => S.th === 'dark' && document.documentElement.dataset.theme === 'dark'), 'appearance mode supports an explicit dark theme');
-  await page.click('.quickMenuTrigger'); await page.waitForTimeout(60); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(100);
+  await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(100);
   ok(await page.locator('#themeMode').count() === 1, 'appearance settings can be reopened after saving');
   await page.selectOption('#themeMode', '');
   await page.click('[data-a=saveProfile]'); await page.waitForTimeout(80);
   ok(await page.evaluate(() => S.th === ''), 'appearance mode can follow the device theme');
-  await page.click('.quickMenuTrigger'); await page.waitForTimeout(60); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(80);
+  await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(80);
   await page.click('[data-a=replayTutorial]'); await page.waitForTimeout(80);
   ok(await page.locator('.onboardWrap').count() === 1, 'tutorial can be replayed from settings');
-  await page.click('[data-a=skipTutorial]'); await page.waitForTimeout(80);
+  for (let i = 0; i < 3; i++) { await page.click('[data-a=skipTutorial]'); await page.waitForTimeout(40); }
+  ok(await page.locator('.onboardRules').count() === 1, 'skip control advances one tutorial section at a time and still shows the rules');
+  await page.click('[data-a=onboardingAcceptRules]'); await page.waitForTimeout(80);
   await page.fill('#onAge', '17'); await page.fill('#onName', 'Test User'); await page.fill('#onUsername', 'test_user_17'); await page.selectOption('#onSex', 'prefer-not');
   await page.click('[data-a=finishOnboarding]'); await page.waitForTimeout(80);
 
