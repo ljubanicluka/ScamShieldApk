@@ -179,7 +179,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.click('[data-a=finishOnboarding]'); await page.waitForTimeout(80);
 
   // Stage 3: rules, profile tabs, guest browsing and account boundary.
-  await page.click('[data-a=profile]'); await page.waitForTimeout(80);
+  await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(80);
   await page.click('[data-a=openRules]'); await page.waitForTimeout(80);
   ok(await page.locator('.ruleItem').count() === 200, 'rulebook contains 200 numbered entries');
   await page.fill('#ruleSearch', 'PIN'); await page.waitForTimeout(80);
@@ -187,7 +187,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.click('[data-a=ruleFilter][data-v=all]'); await page.waitForTimeout(80);
   await page.click('[data-a=acceptRules]'); await page.waitForTimeout(80);
   ok(await page.evaluate(() => !!S.rulesAccepted), 'community rules acceptance is saved');
-  await page.click('[data-a=profile]'); await page.waitForTimeout(80);
+  await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(80);
   await page.click('.modalPanel [data-a=openProfile]'); await page.waitForTimeout(80);
   ok(await page.locator('.profileTabs button').count() === 4, 'profile has Posts, Comments, Reposts and About tabs');
   await page.click('[data-a=profileTab][data-v=about]'); await page.waitForTimeout(80);
