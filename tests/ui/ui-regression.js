@@ -141,6 +141,8 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   for (let i = 0; i < 3; i++) { await page.click('[data-a=obn]'); await page.waitForTimeout(40); }
   ok(await page.locator('.onboardRules').count() === 1, 'first-run onboarding presents the rulebook after the tutorial');
   ok(await page.locator('.onboardRuleList .ruleItem').count() === 200, 'first-run rulebook displays all 200 numbered rules');
+  const firstRunRuleTexts = await page.locator('.onboardRuleList .ruleItem').allInnerTexts();
+  ok(new Set(firstRunRuleTexts).size === 200, 'all 200 first-run rule entries have distinct text');
   ok(await page.locator('[data-a=browseGuest]').count() === 1, 'guest browsing remains available without accepting rules');
   await page.click('[data-a=onboardingAcceptRules]'); await page.waitForTimeout(80);
   ok(await page.evaluate(() => !!S.rulesAccepted), 'first-run rules acceptance is saved before profile setup');
@@ -179,6 +181,8 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.click('[data-a=finishOnboarding]'); await page.waitForTimeout(80);
 
   // Stage 3: rules, profile tabs, guest browsing and account boundary.
+  // Reset only the test fixture so the full Rules page's acceptance control is exercised independently.
+  await page.evaluate(() => { S.rulesAccepted = 0; sv(); });
   await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(80);
   await page.click('[data-a=openRules]'); await page.waitForTimeout(80);
   ok(await page.locator('.ruleItem').count() === 200, 'rulebook contains 200 numbered entries');
