@@ -110,7 +110,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   const li = await page.locator('#li').boundingBox();
   await swipe(li.x + li.width - 10, li.y + 10, li.x + 10, li.y + 10);
   ok(await cur() === 'link', 'swiping inside a text input does not change page');
-  await page.click('[data-a=profile]'); await page.waitForTimeout(150);
+  await page.click('.quickMenuTrigger'); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(150);
   ok(await page.locator('.modalShade').count() === 1, 'settings panel opens');
   ok(await page.locator('#demoRole').count() === 0, 'local demo role switcher is removed from settings');
   await page.locator('.modalPanel h2').click(); await page.waitForTimeout(100);
