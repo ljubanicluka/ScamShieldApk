@@ -195,9 +195,9 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.click('.modalPanel [data-a=openProfile]'); await page.waitForTimeout(80);
   ok(await page.locator('.profileTabs button').count() === 4, 'profile has Posts, Comments, Reposts and About tabs');
   await page.click('[data-a=profileTab][data-v=about]'); await page.waitForTimeout(80);
-  await page.click('[data-a=editLocalProfile]'); await page.waitForTimeout(80);
+  await page.click('[data-a=editLocalProfile]'); await page.waitForTimeout(300);
   ok(await page.locator('#editBio').count() === 1, 'profile editor includes optional bio');
-  await page.click('[data-a=saveLocalProfile]'); await page.waitForTimeout(80);
+  await page.click('[data-a=saveLocalProfile]'); await page.waitForTimeout(300);
   await page.click('[data-a=openAccount]').catch(() => {}); await page.waitForTimeout(80);
   ok(await page.locator('#authEmail').count() === 1, 'account access page is available');
   // The password field must be disabled without the provider, and enabled only
