@@ -388,3 +388,10 @@ Read this file before making any future ScamShield change.
 
 - Keep the community-rule acceptance action reachable above the fixed bottom navigation on small phone screens. The acceptance card uses a sticky position and bottom offset; do not regress its tap target behind the navigation.
 - UI regression must exercise the actual acceptance control after filtering/searching the 200-rule list, not only set the acceptance state directly.
+
+
+## 2026-12-05 — Fixed-navigation content clearance
+
+- The six-item fixed bottom navigation must not overlap the last actionable control on any main page, including rule acceptance and profile editing.
+- Reserve sufficient scrollable bottom space inside main#app, not only on the body, so the final form/button can be scrolled fully above the navigation on short mobile viewports.
+- UI regression must tap the final action in long lists and profile forms; do not replace these checks with forced DOM clicks.
