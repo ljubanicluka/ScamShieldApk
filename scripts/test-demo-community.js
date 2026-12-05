@@ -7,6 +7,10 @@ const handleMatch = html.match(/const DEMO_HANDLES=(\[[\s\S]*?\]);\s*const DEMO_
 assert(!!handleMatch, 'community handle list can be parsed');
 const handles = JSON.parse(handleMatch[1]);
 assert(handles.length === 124 && new Set(handles).size === 124, 'community seeds exactly 124 unique synthetic demo accounts');
+assert(handles.includes('sunnopal'), 'community includes the requested sunnopal troll handle');
+assert(html.includes('titleStylesSr') && html.includes('titleStylesEn'), 'preview posts use varied Serbian and English title styles');
+assert(html.includes("replace(/lažna/gi,'laxna')"), 'some preview posts include the intentional laxna typo');
+assert(html.includes("replace(/[.,;]/g,'')"), 'preview posts vary punctuation instead of using one template');
 assert(/for\(let i=0;i<467;i\+\+\)/.test(html), 'community creates exactly 467 synthetic demo posts');
 const levelBody = html.match(/function demoLevel\(net\)\{([^}]+)\}/)?.[1];
 assert(!!levelBody, 'level calculation exists');
