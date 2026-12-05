@@ -237,13 +237,13 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.click('.quickMenuTrigger');
   ok(await page.locator('#quickSettings [data-a=cyr]').isHidden(), 'script selector is hidden while English is selected');
   await page.evaluate(() => { S.lang='sr'; R(); syncQuickMenu(); });
-  await page.click('.quickMenuTrigger');
+  await openQuickMenu();
   await page.click('#quickSettings [data-a=cyr]');
   ok(await page.evaluate(() => S.cyr === 1), 'Latin and Cyrillic script can be changed from the expanded menu');
-  await page.click('.quickMenuTrigger');
+  await openQuickMenu();
   await page.click('#quickSettings [data-a=theme]');
   ok(await page.evaluate(() => S.th === 'dark'), 'theme can be changed from the expanded menu');
-  await page.click('.quickMenuTrigger');
+  await openQuickMenu();
   await page.keyboard.press('Escape');
   ok(await quick.getAttribute('aria-hidden') === 'true', 'Escape closes quick settings');
 
