@@ -35,7 +35,7 @@ video{width:100%;border-radius:12px;margin-top:8px}a{color:var(--ac);font-weight
 #bottomNav{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,640px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln)}
 #bottomNav button{min-width:0;border:0;background:transparent;color:var(--mu);font:600 10px/1.15 system-ui;padding:5px 1px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
 #bottomNav button i{font-style:normal;font-size:19px;line-height:1.1}#bottomNav button.on{background:var(--as);color:var(--ac)}
-html,body,main{touch-action:pan-y}main#app{min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px);will-change:auto}
+html,body,main{touch-action:pan-y}main#app{min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px);padding-bottom:140px;scroll-padding-bottom:140px;will-change:auto}
 @media(prefers-reduced-motion:reduce){main#app{transition:none!important}}
 body{padding-bottom:92px}header [data-a=profile]{font-size:18px;min-width:36px}
 .modalShade{position:fixed;inset:0;background:#0008;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:12px}
