@@ -401,3 +401,15 @@ Read this file before making any future ScamShield change.
 
 - Keep the profile editor's final Save action sticky above the fixed bottom navigation on short phone screens, matching the rule acceptance action. The button must remain visible and tappable after editing the final field.
 - Automated mobile regression must complete a real profile edit and tap Save after the page transition.
+
+
+## 2026-12-05 — Stage 6 final local APK polish (in progress)
+- User requested one consistent, very rounded design rather than configurable corner-radius choices. The roundness selector is removed; the UI uses the extra-rounded design globally. Legacy saved roundness values are ignored/migrated.
+- Added a coordinated motion system for page content, cards, rule rows, menus, modals, navigation, buttons and inputs. System reduced-motion preferences remain respected; existing swipe/page transitions remain in place.
+- Expanded the rulebook from 200 serious numbered rules to 230 total: 200 serious rules followed by 30 clearly marked harmless joke rules (201–230). The final jokes include the fictional Emperor Damjan, Temu logistics, 25.8 containers, and explicitly fictional spy references. No real nationality or person is accused of wrongdoing. Rule rows no longer display category labels; search covers the complete rulebook. Serbian Latin, Serbian Cyrillic and English must remain aligned.
+- Community preview remains exactly 124 fictional accounts and 467 fictional posts. Add varied handles, including sunnopal, and deterministic title/body/punctuation/typo styles without changing sample counts or presenting the preview as real activity.
+- Onboarding and profile gender choices are exactly Male, Female, and Prefer not to say. Legacy other values map to Prefer not to say.
+- Family Stage 1 is a local, consent-based family contact planner and suspicious-message heuristic checker. It does not monitor another device, notifications, private messages, card transactions, or remote activity. For child app-install controls, link to official Google Family Link; bank transaction alerts must be configured with the bank/account owner.
+- Device Security supports inspection of a user-selected file using filename/type heuristics and optional SHA-256. This is not antivirus, does not scan all storage or app sandboxes, and never executes/uploads the selected file. Google Play Protect remains the recommended Android app scanner.
+- Automated UI regression must verify rule count/IDs/jokes, removed roundness control, gender choices, family consent/message checks, and selected-file warning behavior. Source and packaged HTML must remain byte-identical.
+- Status at handoff: changes implemented in the feature branch; CI/build and physical Android validation pending. Do not mark the APK complete until CI succeeds. The PR remains unmerged pending user approval.
