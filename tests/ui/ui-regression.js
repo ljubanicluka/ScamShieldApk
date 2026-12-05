@@ -289,6 +289,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
 
   // Stage 7: consent-based Family helper and selected-file inspection.
   await goto('family');
+  ok(await page.locator('#familyGender option').evaluateAll(xs => xs.map(x => x.value).join(',')) === 'prefer-not,male,female', 'Family gender offers only prefer not to say, male and female');
   await page.fill('#familyName', 'Test Grandparent');
   await page.fill('#familyAge', '72');
   await page.fill('#familyPhone', '+381601234567');
