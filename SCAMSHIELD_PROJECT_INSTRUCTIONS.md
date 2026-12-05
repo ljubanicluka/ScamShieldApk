@@ -371,3 +371,14 @@ Read this file before making any future ScamShield change.
 - Removed the local synthetic phone-number/domain/email incident examples from the live checker. It now reports only its explicit local heuristic signals and does not return invented incident matches.
 - Kept the separate fictional Community preview dataset only because it is explicitly required by the current product specification; its UI disclosure remains visible and it is never counted as real reports.
 - Removed the visible local role-switching test control. Added regression checks for both changes.
+
+
+## 2026-12-05 — First-run tutorial and rulebook onboarding
+
+- First-run onboarding now presents the three tutorial sections, then a dedicated scrollable review of all 200 numbered rules, then local profile setup.
+- Rule acceptance is recorded before profile setup and is required for community posting/commenting. Guests may continue browsing without accepting; guest status does not grant community interaction permissions.
+- The tutorial's skip control advances one section at a time; it is not a global one-tap tutorial bypass. Tutorial replay remains available in Settings.
+- The onboarding rulebook uses the same bilingual rule data and category labels as the full Rules page. Keep the rule count at exactly 200 and ensure the full rule text remains scrollable on small phones.
+- Updated Playwright regression coverage for the first-run order, 200 visible rule entries, guest continuation availability, acceptance persistence, tutorial replay and the consolidated quick-settings panel.
+- Source UI and packaged Android WebView asset must remain byte-identical after every UI edit.
+- Automated CI and Android build are pending for this update; physical Android camera/gallery, navigation and touch testing remain separate.
