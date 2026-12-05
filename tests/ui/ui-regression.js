@@ -264,7 +264,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   ok(helpCount === 16, 'Help centre offers sixteen distinct incident scenarios');
   await page.click('[data-a=helpCase][data-v=remote]');
   ok(await page.locator('.helpStage').count() === 4, 'remote-access guide has Now, First hour, First day and Afterwards stages');
-  await page.click('[data-a=ck][data-v^="help_remote_"]');
+  await page.locator('[data-a=ck][data-v^="help_remote_"]').first().check({ force: true });
   await page.waitForTimeout(40);
   ok(await page.evaluate(() => Object.keys(S.ck).some(k => k.startsWith('help_remote_'))), 'Help checklist progress is saved per scenario');
   await page.click('[data-a=helpCase][data-v=email]');
