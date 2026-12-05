@@ -154,17 +154,19 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.selectOption('#onAccent', 'emerald');
   await page.click('[data-a=finishOnboarding]');
   await page.waitForTimeout(100);
+  ok(await page.locator('#onSex option').evaluateAll(xs => xs.map(x => x.value).filter(Boolean).join(',')) === 'male,female,prefer-not', 'onboarding gender offers only male, female and prefer not to say');
   const profileSaved = await page.evaluate(() => S.done === 1 && S.profile.username === 'test_user_17' && S.accent === 'emerald');
   ok(profileSaved, 'profile setup saves required fields locally');
   await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(100);
   await page.selectOption('#accent', 'amethyst');
-  await page.selectOption('#roundness', 'extra');
+  ok(await page.locator('#roundness').count() === 0, 'corner-radius selector is removed; the design is always extra rounded');
   const paletteCount = await page.locator('#accent option').count();
   ok(paletteCount >= 12, `settings offers twelve named colour palettes (found ${paletteCount})`);
   await page.selectOption('#themeMode', 'dark');
   await page.click('[data-a=saveProfile]'); await page.waitForTimeout(100);
   const appearance = await page.evaluate(() => ({ accent: document.documentElement.dataset.accent, roundness: document.documentElement.dataset.roundness }));
   ok(appearance.accent === 'amethyst' && appearance.roundness === 'extra', 'named palette and corner roundness apply immediately');
+  ok(await page.locator('#stage6-motion-system').count() === 1, 'global motion system is included in the WebView UI');
   ok(await page.evaluate(() => S.th === 'dark' && document.documentElement.dataset.theme === 'dark'), 'appearance mode supports an explicit dark theme');
   await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(100);
   ok(await page.locator('#themeMode').count() === 1, 'appearance settings can be reopened after saving');
@@ -185,10 +187,23 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.evaluate(() => { S.rulesAccepted = 0; sv(); });
   await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(80);
   await page.click('[data-a=openRules]'); await page.waitForTimeout(80);
-  ok(await page.locator('.ruleItem').count() === 200, 'rulebook contains 200 numbered entries');
+  ok(await page.locator('.ruleItem').count() === 230, 'rulebook contains 200 serious rules plus 30 numbered troll rules');
   await page.fill('#ruleSearch', 'PIN'); await page.waitForTimeout(80);
-  ok(await page.locator('.ruleItem').count() > 0 && await page.locator('.ruleItem').count() < 200, 'rulebook search filters the 200 rules');
-  await page.click('[data-a=ruleFilter][data-v=all]'); await page.waitForTimeout(80);
+  ok(await page.locator('.ruleItem').count() > 0 && await page.locator('.ruleItem').count() < 230, 'rulebook search filters all 230 rules');
+  await page.fill('#ruleSearch', ''); await page.waitForTimeout(80);
+  const ruleIntegrity = await page.evaluate(() => ({
+    count: RULEBOOK.length, ids: new Set(RULEBOOK.map(r => r.id)).size,
+    tail: RULEBOOK.slice(200).map(r => r.id),
+    jokes: RULEBOOK.slice(200).every(r => /\(šala\)/.test(r.sr) && /\(joke\)/.test(r.en)),
+    damjan: RULEBOOK.slice(200).some(r => /Damjan/i.test(r.sr) && /Damjan/i.test(r.en)),
+    temu: RULEBOOK.slice(200).some(r => /Temu/i.test(r.sr) && /Temu/i.test(r.en)),
+    china: RULEBOOK.slice(200).some(r => /Kinu|kinesk/i.test(r.sr) && /China/i.test(r.en)),
+    kazakhstan: RULEBOOK.slice(200).some(r => /Kazahstan/i.test(r.sr) && /Kazakhstan/i.test(r.en))
+  }));
+  ok(ruleIntegrity.count === 230 && ruleIntegrity.ids === 230, 'all 230 rule IDs are unique and consecutive');
+  ok(ruleIntegrity.tail.length === 30 && ruleIntegrity.tail[0] === 201 && ruleIntegrity.tail[29] === 230 && ruleIntegrity.jokes, 'the final 30 rules are clearly marked as harmless jokes');
+  ok(ruleIntegrity.damjan && ruleIntegrity.temu && ruleIntegrity.china && ruleIntegrity.kazakhstan, 'final joke rules include Damjan, Temu, China and Kazakhstan references');
+  ok(await page.locator('.ruleItem .postMeta').count() === 0, 'rule rows no longer show category labels');
   await page.click('[data-a=acceptRules]'); await page.waitForTimeout(80);
   ok(await page.evaluate(() => !!S.rulesAccepted), 'community rules acceptance is saved');
   await openQuickMenu(); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(80);
@@ -270,6 +285,27 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.click('[data-a=helpCase][data-v=email]');
   ok(await page.locator('.helpStage').count() === 4, 'email guide renders its own timeline');
   ok(await page.locator('.helpSources a').count() >= 5, 'Help centre links official national response resources');
+
+  // Stage 7: consent-based Family helper and selected-file inspection.
+  await goto('family');
+  await page.fill('#familyName', 'Test Grandparent');
+  await page.fill('#familyAge', '72');
+  await page.fill('#familyPhone', '+381601234567');
+  await page.selectOption('#familyGender', 'prefer-not');
+  await page.check('#familyConsent');
+  await page.click('[data-a=familyAdd]');
+  await page.waitForTimeout(60);
+  ok(await page.locator('.familyMember').count() === 1, 'Family can save a consent-confirmed local family profile');
+  await page.fill('#familyMessage', 'Your bank account will be blocked today. Send your OTP code and install AnyDesk now.');
+  await page.click('[data-a=familyCheck]');
+  ok(/One-time|Remote-access|Urgency|Payment|Link present/i.test(await page.locator('#familyCheckResult').innerText()), 'Family message checker identifies multiple suspicious patterns');
+  ok(await page.locator('a[href="https://families.google/familylink/"]').count() === 1, 'Family links to official Google Family Link setup');
+  await goto('tools');
+  ok(await page.locator('#deviceFileScan').count() === 1, 'Device Security offers a selected-file inspection workflow');
+  await page.locator('#deviceFileScan').setInputFiles({name:'invoice.pdf.exe',mimeType:'application/octet-stream',buffer:Buffer.from('test file')});
+  await page.waitForTimeout(180);
+  ok(/NEEDS REVIEW|POTREBNA PROVERA/i.test(await page.locator('#deviceScanResult').innerText()), 'selected-file inspection flags a suspicious double extension without claiming antivirus detection');
+  await page.evaluate(() => { S.lang='sr'; S.cyr=0; R(); });
 
   // 4. features that must exist
   const src = fs.readFileSync(html, 'utf8');
