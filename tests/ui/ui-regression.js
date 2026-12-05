@@ -289,6 +289,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
 
   // Stage 7: consent-based Family helper and selected-file inspection.
   await goto('family');
+  ok(await page.locator('#app .pageIntro').count() === 1, 'Family page renders one unified page header');
   ok(await page.locator('#familyGender option').evaluateAll(xs => xs.map(x => x.value).join(',')) === 'prefer-not,male,female', 'Family gender offers only prefer not to say, male and female');
   await page.fill('#familyName', 'Test Grandparent');
   await page.fill('#familyAge', '72');
@@ -302,6 +303,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   ok(/One-time|Remote-access|Urgency|Payment|Link present/i.test(await page.locator('#familyCheckResult').innerText()), 'Family message checker identifies multiple suspicious patterns');
   ok(await page.locator('a[href="https://families.google/familylink/"]').count() === 1, 'Family links to official Google Family Link setup');
   await goto('tools');
+  ok(await page.locator('#app .pageIntro').count() === 1, 'Device Security page renders one unified page header');
   ok(await page.locator('#deviceFileScan').count() === 1, 'Device Security offers a selected-file inspection workflow');
   await page.locator('#deviceFileScan').setInputFiles({name:'invoice.pdf.exe',mimeType:'application/octet-stream',buffer:Buffer.from('test file')});
   await page.waitForTimeout(180);
