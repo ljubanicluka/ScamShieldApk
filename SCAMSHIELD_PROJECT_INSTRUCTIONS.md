@@ -382,3 +382,9 @@ Read this file before making any future ScamShield change.
 - Updated Playwright regression coverage for the first-run order, 200 visible rule entries, guest continuation availability, acceptance persistence, tutorial replay and the consolidated quick-settings panel.
 - Source UI and packaged Android WebView asset must remain byte-identical after every UI edit.
 - Automated CI and Android build are pending for this update; physical Android camera/gallery, navigation and touch testing remain separate.
+
+
+## 2026-12-05 — Rule acceptance layout accessibility
+
+- Keep the community-rule acceptance action reachable above the fixed bottom navigation on small phone screens. The acceptance card uses a sticky position and bottom offset; do not regress its tap target behind the navigation.
+- UI regression must exercise the actual acceptance control after filtering/searching the 200-rule list, not only set the acceptance state directly.
