@@ -329,3 +329,45 @@ Read this file before making any future ScamShield change.
 - Build workflow now installs Playwright Chromium without apt --with-deps to avoid intermittent Microsoft Ubuntu repository 403 failures on hosted runners.
 - Current CI checkpoint: Playwright/source checks and Android unit tests passed on the feature branch. Debug APK assembly is running; record its final result and artifact ID after completion.
 - Keep the editable HTML source and Android WebView asset byte-identical. Physical-device testing remains required before calling the APK release-ready.
+
+
+## 2026-12-03 — Stage 4 visual system redesign (in progress)
+
+- Created feature branch redesign/visual-system-v2-2026-12-03 from the latest main commit. All work is proposed through a pull request; do not merge without explicit user approval.
+- Reworked the visual foundation in web/scamshield-app.html and mirrored it byte-for-byte to app/src/main/assets/index.html: new typography scale, surface and colour tokens, dark/light palettes, stronger hierarchy, responsive spacing, pill-shaped actions, improved input/focus states, refined cards, home hero, QR hero, profile panels, modal treatment and six-item bottom navigation.
+- Kept the existing six page IDs, action identifiers, renderers, Android QR bridge, theme/accent settings, language/script controls and navigation handlers intact. The redundant floating Home control is visually hidden because Home already exists in the six-item bottom navigation; its handler remains untouched.
+- Added a visible, bilingual Community preview disclosure: the 124 accounts and 467 posts are fictional examples, not real users or verified reports. No sample data is represented as genuine scam activity.
+- Corrected stale README statements about the community seed counts and Supabase integration branch.
+- Status: implementation prepared; automated validation, screenshot review and Android build are pending. Physical-device testing remains separate and has not been performed in this session.
+
+
+## 2026-12-03 — Stage 4 automated validation checkpoint
+
+- Automated validation completed successfully on commit a5dadd7e6f8ff791ee4d3a8a507aa3698efac159 (GitHub Actions run 47195534643).
+- Passed: web and Kotlin source checks, Playwright mobile UI regression and screenshot generation, Android unit tests, debug APK assembly, APK existence validation and artifact upload.
+- Screenshot review was generated for all six main pages in light/dark themes and Serbian Latin, Serbian Cyrillic and English at 390 × 780. The generated screens were reviewed; no blocking visual regression was identified in the captured views.
+- Source and packaged Android HTML were re-fetched from the feature branch and confirmed byte-identical.
+- APK artifact: ScamShield-APK, artifact ID 15770061851. UI screenshot artifact: ScamShield-UI-Review-Screenshots, artifact ID 15770367950.
+- Stage 4 status: automated/source/build validation passed. Physical installation and interaction testing on an Android device remains outstanding; the pull request remains unmerged.
+
+## 2026-12-04 — Stage 5 themes, transitions, regions and incident-response Help
+
+- Added 12 named appearance palettes: Ocean Blue, Midnight, Emerald, Amethyst, Sunset, Rose Quartz, Arctic, Graphite, Amber, Mint, Ruby and Lavender. Existing saved palette IDs are migrated to the closest new palette. Theme mode can be System, Light or Dark.
+- Region selector now presents all five configured regions together: Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia and Croatia. The unsupported section contains only the message that no additional regions are supported.
+- Reworked the page transition: finger-following gesture now uses a 3D transform and restrained scale response; committed page and Android Back transitions use a 230 ms eased animation; reduced-motion preference is respected.
+- Replaced the short generic Help checklist with 15 scenario-specific incident-response guides. Each includes immediate steps, first-hour actions, first-day actions and follow-up steps, plus official source links. Checklist completion remains locally saved per scenario.
+- Help guidance is based on the existing national CERT/CIRT links and FIN-CSIRT public guidance. It does not promise transaction reversal, account recovery or refunds.
+- Preserved the QR parser, native CameraX/ML Kit path, gallery picker, local jsQR fallback, explicit link confirmation and non-execution of QR payloads. QR re-audit and regression tests are required before marking this stage complete.
+- Community's exact 124-account/467-post fictional preview remains because it is a documented project invariant; its preview disclosure must remain visible. No other sample activity may be presented as real.
+
+## 2026-12-04 — Stage 5 clarification
+
+- The Help centre contains **16** scenario-specific guides (not 15): money/card, phone call, SMS/chat, email, link-only click, password/account, one-time code, remote access, social account, marketplace, crypto/gift card, lost phone/SIM, identity documents, suspicious device, threats/extortion, and work/school account.
+- Removed the visible local demo-role switcher from Profile & Settings. The required fictional Community preview dataset remains clearly disclosed and is not presented as real activity.
+- The UI regression suite now resets language to Serbian Latin before checking visible region labels, so the region assertions are independent of the previous Cyrillic test.
+
+## 2026-12-04 — Remove synthetic checker matches
+
+- Removed the local synthetic phone-number/domain/email incident examples from the live checker. It now reports only its explicit local heuristic signals and does not return invented incident matches.
+- Kept the separate fictional Community preview dataset only because it is explicitly required by the current product specification; its UI disclosure remains visible and it is never counted as real reports.
+- Removed the visible local role-switching test control. Added regression checks for both changes.

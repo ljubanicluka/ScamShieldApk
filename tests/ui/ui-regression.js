@@ -83,13 +83,15 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
       if (i > 0) { await swipe(60, swipeY, 330, swipeY); ok(await cur() === PAGES[i - 1], `swipe right at y=${swipeY} from ${PAGES[i]} -> ${PAGES[i - 1]} (got ${await cur()})`); }
     }
   }
-  // 2. language switch updates immediately incl. QR page
+  // 2. language switch updates immediately incl. QR page (control lives inside the collapsed quick menu)
   await goto('link');
   const before = await page.locator('#app h2').first().innerText();
-  await page.click('[data-a=lang]'); await page.waitForTimeout(100);
+  await page.click('.quickMenuTrigger');
+  await page.click('#quickSettings [data-a=lang]'); await page.waitForTimeout(100);
   const after = await page.locator('#app h2').first().innerText();
   ok(before !== after, `language toggle changes QR heading immediately ("${before}" -> "${after}")`);
-  await page.click('[data-a=lang]');
+  await page.click('.quickMenuTrigger');
+  await page.click('#quickSettings [data-a=lang]');
   // 3. back stack
   await goto('feed'); await goto('link');
   await page.goBack(); await page.waitForTimeout(150);
@@ -100,7 +102,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 600 }] });
   for (let i = 1; i <= 5; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 300 - i * 20, y: 600 }] });
   const tf = await page.evaluate(() => document.querySelector('#app').style.transform);
-  ok(/translateX\(-?\d+/.test(tf) && tf !== 'translateX(0px)', `page follows the finger mid-drag (transform=${tf})`);
+  ok(/translate(?:X|3d)\(-?\d+/.test(tf) && !/translateX\(0px\)/.test(tf), `page follows the finger mid-drag (transform=${tf})`);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await page.waitForTimeout(400);
   await goto('home'); await swipe(200, 650, 200, 250);
   ok(await cur() === 'home', 'vertical drag does not change page');
@@ -108,8 +110,9 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   const li = await page.locator('#li').boundingBox();
   await swipe(li.x + li.width - 10, li.y + 10, li.x + 10, li.y + 10);
   ok(await cur() === 'link', 'swiping inside a text input does not change page');
-  await page.click('[data-a=profile]'); await page.waitForTimeout(150);
+  await page.click('.quickMenuTrigger'); await page.click('#quickSettings [data-a=profile]'); await page.waitForTimeout(150);
   ok(await page.locator('.modalShade').count() === 1, 'settings panel opens');
+  ok(await page.locator('#demoRole').count() === 0, 'local demo role switcher is removed from settings');
   await page.locator('.modalPanel h2').click(); await page.waitForTimeout(100);
   ok(await page.locator('.modalShade').count() === 1, 'tapping inside the settings panel does not close it');
   await swipe(300, 400, 40, 400);
@@ -135,17 +138,26 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await page.fill('#onName', 'Test User');
   await page.fill('#onUsername', 'test_user_17');
   await page.selectOption('#onSex', 'prefer-not');
-  await page.selectOption('#onAccent', 'teal');
+  await page.selectOption('#onAccent', 'emerald');
   await page.click('[data-a=finishOnboarding]');
   await page.waitForTimeout(100);
-  const profileSaved = await page.evaluate(() => S.done === 1 && S.profile.username === 'test_user_17' && S.accent === 'teal');
+  const profileSaved = await page.evaluate(() => S.done === 1 && S.profile.username === 'test_user_17' && S.accent === 'emerald');
   ok(profileSaved, 'profile setup saves required fields locally');
   await page.click('[data-a=profile]'); await page.waitForTimeout(100);
-  await page.selectOption('#accent', 'violet');
+  await page.selectOption('#accent', 'amethyst');
   await page.selectOption('#roundness', 'extra');
+  const paletteCount = await page.locator('#accent option').count();
+  ok(paletteCount >= 12, `settings offers twelve named colour palettes (found ${paletteCount})`);
+  await page.selectOption('#themeMode', 'dark');
   await page.click('[data-a=saveProfile]'); await page.waitForTimeout(100);
   const appearance = await page.evaluate(() => ({ accent: document.documentElement.dataset.accent, roundness: document.documentElement.dataset.roundness }));
-  ok(appearance.accent === 'violet' && appearance.roundness === 'extra', 'custom accent and corner roundness apply immediately');
+  ok(appearance.accent === 'amethyst' && appearance.roundness === 'extra', 'named palette and corner roundness apply immediately');
+  ok(await page.evaluate(() => S.th === 'dark' && document.documentElement.dataset.theme === 'dark'), 'appearance mode supports an explicit dark theme');
+  await page.click('[data-a=profile]'); await page.waitForTimeout(100);
+  ok(await page.locator('#themeMode').count() === 1, 'appearance settings can be reopened after saving');
+  await page.selectOption('#themeMode', '');
+  await page.click('[data-a=saveProfile]'); await page.waitForTimeout(80);
+  ok(await page.evaluate(() => S.th === ''), 'appearance mode can follow the device theme');
   await page.click('[data-a=profile]'); await page.waitForTimeout(80);
   await page.click('[data-a=replayTutorial]'); await page.waitForTimeout(80);
   ok(await page.locator('.onboardWrap').count() === 1, 'tutorial can be replayed from settings');
@@ -190,11 +202,64 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   ok(providerState.enabledWithProvider, 'password field is enabled when the Supabase auth adapter is connected');
   ok(await page.locator('.ruleItem').count() === 0, 'account access does not render stale rulebook entries');
 
+
+
+// Stage 6: consolidated animated top-right quick settings.
+  await page.evaluate(() => { S.lang='sr'; S.cyr=0; S.th=''; R(); syncQuickMenu(); });
+  const oldTopControls = await page.locator('header .headerActions [data-a]').count();
+  ok(oldTopControls === 1, 'top-right controls are consolidated into one trigger');
+  const quick = page.locator('#quickSettings');
+  ok(await quick.getAttribute('aria-hidden') === 'true', 'quick settings panel starts collapsed');
+  await page.click('.quickMenuTrigger');
+  ok(await quick.getAttribute('aria-hidden') === 'false', 'quick settings expands downward');
+  ok(await quick.locator('[data-a=lang]').count() === 1 && await quick.locator('[data-a=cyr]').count() === 1 && await quick.locator('[data-a=theme]').count() === 1, 'language, script and theme controls live inside the same panel');
+  ok(await page.locator('.quickMenuTrigger').getAttribute('aria-expanded') === 'true', 'expanded state is exposed accessibly');
+  await page.click('#quickSettings [data-a=lang]');
+  ok(await page.evaluate(() => S.lang === 'en'), 'language can be changed from the expanded menu');
+  ok(await quick.getAttribute('aria-hidden') === 'true', 'language selection collapses the menu');
+  await page.click('.quickMenuTrigger');
+  ok(await page.locator('#quickSettings [data-a=cyr]').isHidden(), 'script selector is hidden while English is selected');
+  await page.evaluate(() => { S.lang='sr'; R(); syncQuickMenu(); });
+  await page.click('.quickMenuTrigger');
+  await page.click('#quickSettings [data-a=cyr]');
+  ok(await page.evaluate(() => S.cyr === 1), 'Latin and Cyrillic script can be changed from the expanded menu');
+  await page.click('.quickMenuTrigger');
+  await page.click('#quickSettings [data-a=theme]');
+  ok(await page.evaluate(() => S.th === 'dark'), 'theme can be changed from the expanded menu');
+  await page.click('.quickMenuTrigger');
+  await page.keyboard.press('Escape');
+  ok(await quick.getAttribute('aria-hidden') === 'true', 'Escape closes quick settings');
+
+// Stage 5: all five supported regions and the new incident-response Help centre.
+  await page.evaluate(() => { S.lang = 'sr'; S.cyr = 0; R(); });
+  await goto('home');
+  const regionCheck = await page.evaluate(() => ({
+    labels: [...document.querySelectorAll('.regionChips .chip')].map(x => x.innerText.trim()),
+    overflowButton: [...document.querySelectorAll('#app button')].some(x => /More regions|Više regiona/i.test(x.innerText)),
+    otherText: document.querySelector('.regionUnavailable')?.innerText || ''
+  }));
+  ok(regionCheck.labels.length === 5, 'all five supported regions are displayed together');
+  ok(regionCheck.labels.some(x => /Croatia|Hrvatska/.test(x)), 'Croatia is in the main region row');
+  ok(!regionCheck.overflowButton, 'there is no separate More regions control');
+  ok(/do not support any more regions|ne podržavamo dodatne regione/i.test(regionCheck.otherText), 'unsupported regions have a clear unavailable message');
+  await goto('help');
+  const helpCount = await page.locator('.helpCase').count();
+  ok(helpCount === 16, 'Help centre offers sixteen distinct incident scenarios');
+  await page.click('[data-a=helpCase][data-v=remote]');
+  ok(await page.locator('.helpStage').count() === 4, 'remote-access guide has Now, First hour, First day and Afterwards stages');
+  await page.click('[data-a=ck][data-v^="help_remote_"]');
+  await page.waitForTimeout(40);
+  ok(await page.evaluate(() => Object.keys(S.ck).some(k => k.startsWith('help_remote_'))), 'Help checklist progress is saved per scenario');
+  await page.click('[data-a=helpCase][data-v=email]');
+  ok(await page.locator('.helpStage').count() === 4, 'email guide renders its own timeline');
+  ok(await page.locator('.helpSources a').count() >= 5, 'Help centre links official national response resources');
+
   // 4. features that must exist
   const src = fs.readFileSync(html, 'utf8');
   ok(/RULEBOOK=RULE_CATEGORIES\.flatMap/.test(src), 'rulebook data source present');
   ok(/APP WALKTHROUGH|VODIČ KROZ APLIKACIJU/.test(src), 'interactive tutorial present in source');
   ok(/authSignIn/.test(src) && /authRegister/.test(src), 'account sign-in and registration adapter hooks present');
+  ok(!src.includes('const DIR=') && !src.includes('internal reference example'), 'checker contains no synthetic incident records');
   console.log('page errors:', errors.length ? errors : 'none');
   await browser.close();
   console.log(fails ? `\n${fails} FAILED` : '\nALL PASSED');

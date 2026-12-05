@@ -120,7 +120,24 @@ Nothing below has been run. Mark each line PASS/FAIL and note the phone model, A
 - [ ] Phone check: pick Serbia, type `060 555 0101`; pick Bosnia, same digits → checker/duplicate key shows +387…; Croatia → +385…; type `+381 60 555 0101` while Bosnia is selected → stays +381…
 - [ ] Report form: write a description containing a Bosnian (`061 555 010`) and an international number → the saved report text shows `[tel]`, not digits.
 - [ ] Verdict colours: a random unknown phone number → grey "NOT ENOUGH DATA" (no green anywhere). A password of 5+ strength points → green "Strong". Link check with no flags → grey "No obvious warning signs found" with the "not proof" note.
-- [ ] Regions: four country chips + "More regions"; tapping it reveals Croatia and the text that other countries are unsupported; selecting Croatia keeps the row open; switching back works.
+- [ ] Regions: all five country chips (Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia and Croatia) are visible together; no "More regions" control; unsupported area says no additional regions are currently supported.
 - [ ] Official advisories screen: pull refresh with Wi-Fi on → Serbia shows items WITH dates, newest first, no duplicates; each source has an honest status (online / unavailable / cached) and "last updated"; airplane mode → cached items remain, status says unavailable, nothing is called "live".
 - [ ] Open one Serbian notice → the official page opens in the browser.
 - [ ] Re-test step 1 QR list (camera, gallery, deny permission, language switch) after this build: the insets change touched the camera screen too.
+
+## Stage 5 — appearance, region and incident-response regression
+
+- [ ] All 12 palette names appear in onboarding and Profile & Settings.
+- [ ] Each palette is readable in Light and Dark mode; System follows Android theme.
+- [ ] Legacy saved values blue/violet/teal/coral migrate to Ocean Blue/Amethyst/Emerald/Sunset.
+- [ ] Five country chips (Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia, Croatia) are visible simultaneously without an overflow control.
+- [ ] Unsupported regions area says only that no additional regions are currently supported.
+- [ ] Page swipe tracks finger without jitter; page change and Android Back use the same eased transition.
+- [ ] Reduced-motion preference disables non-essential page animation.
+- [ ] Each Help scenario renders its own now / first-hour / first-day / afterwards steps.
+- [ ] Help checklist progress persists independently per scenario.
+- [ ] External Help sources open through the existing Android external-link handler.
+- [ ] QR regression: URL, bare domain, Wi-Fi, tel, SMS, mailto, geo, Serbian IPS, EPC, crypto, otpauth and plain text classification.
+- [ ] QR regression: javascript: and data: payloads remain plain text; no QR action is automatically executed.
+- [ ] QR regression: multi-code gallery, rotated/high-resolution image, camera permission denial, cancel/reopen and flashlight are re-tested.
+- [ ] Verify both HTML copies are byte-identical and run all Node/UI/Kotlin/Gradle checks.

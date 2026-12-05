@@ -46,7 +46,7 @@ node scripts/test-qr-decode.js
 
 - Six swipeable main pages with a persistent bottom navigation: Device Security, Home, Community, QR Scanner, I Got Scammed and Family.
 - Profile/settings panel lets the user reorder the six pages and choose the startup page.
-- Community currently runs as an offline DEMO sandbox: 100 synthetic accounts and 1,200 generated demo posts. Every item is labelled DEMO and is excluded from real scam verdicts or incident counts.
+- Community currently runs as an offline preview sandbox: exactly 124 fictional accounts and 467 generated example posts. The Community screen discloses that this is preview content, not real users or verified reports. Sample activity is excluded from real scam verdicts and incident counts.
 - Demo reputation is based on net votes (upvotes minus downvotes): 40, 80, 120, 160 and 200 unlock Levels 1–5. A net score of 100 is Level 2.
 - Admin glow is a separate manual flag. The demo Admin console can grant/revoke it for any account and remove demo users/posts. Private demo profiles are masked from public and Moderator views; Admin and Owner can inspect them.
 - Demo role switching is for UI testing only. It is not real authentication or permission enforcement.
@@ -54,4 +54,4 @@ node scripts/test-qr-decode.js
 
 Run `node scripts/test-demo-community.js` to check the demo account/post counts, net-vote thresholds, private-profile visibility and independent Admin glow.
 
-The Supabase authentication adapter and initial RLS-protected database migration are now included on the `supabase-backend-integration` branch. Follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md) to apply the migration and configure email authentication. The account UI uses the publishable key only. The community feed is still local demo data in this stage; remote posts, comments, vote totals, reposts and report workflows must be connected in a subsequent stage before cross-device sync is available.
+The Supabase authentication adapter and initial RLS-protected database migration are included in the repository's main branch. Follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md) to apply the migration and configure email authentication. The account UI uses the publishable key only. The community feed and its interactions are still local preview data; remote posts, comments, vote totals, reposts and report workflows must be connected before cross-device sync is available.
