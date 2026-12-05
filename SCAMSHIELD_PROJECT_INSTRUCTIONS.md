@@ -395,3 +395,9 @@ Read this file before making any future ScamShield change.
 - The six-item fixed bottom navigation must not overlap the last actionable control on any main page, including rule acceptance and profile editing.
 - Reserve sufficient scrollable bottom space inside main#app, not only on the body, so the final form/button can be scrolled fully above the navigation on short mobile viewports.
 - UI regression must tap the final action in long lists and profile forms; do not replace these checks with forced DOM clicks.
+
+
+## 2026-12-05 — Profile editor save action visibility
+
+- Keep the profile editor's final Save action sticky above the fixed bottom navigation on short phone screens, matching the rule acceptance action. The button must remain visible and tappable after editing the final field.
+- Automated mobile regression must complete a real profile edit and tap Save after the page transition.
