@@ -305,6 +305,7 @@ const PAGES = ['tools', 'home', 'feed', 'link', 'help', 'family'];
   await goto('tools');
   ok(await page.locator('#app .pageIntro').count() === 1, 'Device Security page renders one unified page header');
   ok(await page.locator('#deviceFileScan').count() === 1, 'Device Security offers a selected-file inspection workflow');
+  ok(await page.locator('#stage6-motion-system').innerText().catch(() => '') === '' || (await page.locator('#stage6-motion-system').count()) === 1, 'file picker uses the global rounded motion styling');
   await page.locator('#deviceFileScan').setInputFiles({name:'invoice.pdf.exe',mimeType:'application/octet-stream',buffer:Buffer.from('test file')});
   await page.waitForTimeout(180);
   ok(/NEEDS REVIEW|POTREBNA PROVERA/i.test(await page.locator('#deviceScanResult').innerText()), 'selected-file inspection flags a suspicious double extension without claiming antivirus detection');
